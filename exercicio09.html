@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Parallax</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap');
+        body, html{  /*Importa uma fonte do Google*/
+            margin: 0;   /*tira o espaçamento externo padrão*/
+            padding: 0;    /*tira o espaçamento interno padrão*/
+            height: 100%;      /*faz a página ocupar 100% da altura da tela */    
+        }
+        .cabe{
+            width: 100%;   /*ocupa toda a largura*/
+            height: 100px;    /*altura de 100 pixels*/
+            background-color: #e3e8dd;  /* cor de fundo*/
+        }
+        input{
+            width: 20%;  /*largura de 20% da tela*/
+            height: 30px; /* altura do input*/
+            font-size: 18px;  /*tamanho do texto*/
+            margin-bottom: 10px;  /* espaço embaixo*/
+            background-color: #ffffff;  /*fundo branco*/
+            border: solid rgb(1, 1, 1) 1.5px;  /*borda sólida preta bem fina*/
+            border-radius: 10px;    /*deixa as bordas arredondadas*/
+            background-image: url(Imagem/64673.png);  /*coloca uma imagem dentro do input*/
+            background-size: 10%;  /*tamanho da imagem*/
+            background-repeat: no-repeat;  /* não repete a imagem*/
+            background-position:  top 5px right 10px;   /*posiciona a imagem no canto direito, um pouco afastada*/
+            margin-top: 30px; /* espaço acima*/
+            margin-right: 20px;  /*espaço à direita*/
+            float: right;  /*joga o input pro lado direito da tela*/
+        }
+        .logo{
+            float: left; /*joga a logo pro lado esquerdo*/
+            text-indent: 20px; /*empurra o conteúdo 20px pra dentro*/
+            width: 20%; /*ocupa 20% da largura da tela*/
+        }
+        .cabe ul{
+            float: left; /*deixa o menu do lado esquerdo*/
+            width: 50%; /*ocupa metade da largura*/
+            margin: 0px 0px 0px 20px; /*espaço só na esquerda*/
+            line-height: 100px; /*centraliza verticalmente*/
+            text-align: center; /*centraliza o texto horizontalmente*/
+        }
+        .cabe ul li{
+            text-decoration: none; /*tira sublinhado*/
+            display: inline; /*tira sublinhado*/
+            padding: 20px; /*espaço interno em volta do texto*/
+            color:  rgb(13, 66, 13); /*cor verde escura*/
+            font-family: 'Finger Paint', cursive; /*usa a fonte importada*/
+            font-size: 1.5em; /*tamanho da fonte maior*/
+            cursor: pointer; /*muda o cursor*/
+        }
+        .cabe ul li:hover{
+            color:  rgb(55, 120, 31); /*muda a cor pra um verde mais claro*/
+        }
+
+
+
+        
+        .box1, .box2, .box3, .box4{
+            position: relative; /*Define que o elemento pode ser usado como referência pra posicionamentos internos.*/
+            height: 100%; /*Faz cada box ocupar 100% da altura*/
+            opacity: 0.7; /*Deixa o elemento meio transparente*/
+            background-repeat: no-repeat; /*A imagem de fundo não vai repetir.*/
+            background-size: cover; /*A imagem de fundo vai cobrir todo o espaço*/
+            background-attachment: fixed;  /*A imagem de fundo fica fixa*/      
+        } 
+        .box1{
+            background-image: url(Imagem/bAP.gif); /*imagem*/
+        }
+        .box2{
+            background-image: url(Imagem/foto02.jpg); /*imagem*/
+        }
+        .box3{
+            background-image: url(Imagem/foto03.jpg);  /*imagem*/
+        }
+        .box4{
+            background-image: url(Imagem/foto04.jpg);   /*imagem*/
+        }
+        
+        .cont-img{
+            position: absolute; /*posiciona livremente na tela*/
+            top: 45%; /*desce o elemento até quase o meio da tela*/
+            width: 100%; /*ocupa toda a largura*/
+            text-align: center; /*centraliza o texto*/
+        }
+        .cont-img span.titulo{
+           background-color: rgb(13, 66, 13); /*fundo verde escuro*/
+           color: #ffffff;   /*texto branco*/
+           padding: 20px;     /*espaço interno*/
+           font-size: 20px;    /*tamanho da fonte*/
+           letter-spacing: 5px;      /*espaçamento entre letras*/
+        }
+
+        .conteudo{
+            background-color: #e3e8dd; /*fundo claro*/
+            color: rgb(13, 66, 13); /*cor do texto*/
+            text-align: justify; /*texto alinhado dos dois lados*/
+            padding: 50px 100px 40px 100px; /*espaço interno*/
+            background-image: url(Imagem/mold01.png); /*coloca uma imagem de fundo*/
+            background-repeat: no-repeat; /*não repete*/
+            background-size: cover;  /*cobre toda a área*/
+            background-position: center; /*centraliza a imagem*/
+        }
+
+        h2{
+            text-transform: uppercase; /*deixa tudo MAIÚSCULO*/
+            color: rgb(13, 66, 13); /*verde escuro*/
+            text-align: center; /*centralizado*/
+        }
+
+        .roda{
+            margin-top: -20px; /*puxa o rodapé um pouco pra cima*/
+            height: 330px; /*altura fixa*/
+            background-color: #e3e8dd; /*fundo claro*/
+        }
+        .roda .down_up{
+            text-align: center; /*centraliza o texto*/
+            color:  rgb(13, 66, 13); /*verde escuro*/
+            font-family: 'Finger Paint', cursive; /*fonte estilizada*/
+            font-size: 4em; /*texto bem grande*/
+        }
+        .roda .down_meio{
+            text-align: center; /*centralizado*/
+            color:  rgb(13, 66, 13); /*mesma cor*/
+            font-family: 'Finger Paint', cursive; /*mesma fonte*/
+            font-size: 1.5em; /*menor que o título*/
+            text-align: center; /*colocar o texto no meio*/
+        }
+        .roda .down_down{
+            text-align: center; /* colocar o texto no meio*/
+        }
+        .roda .down_down img{
+            width: 40px; /*tamanho pequeno*/
+            border-radius: 25px; /*deixa arredondado*/
+            border: 4px rgb(13, 66, 13) dotted; /*borda pontilhada verde*/
+            cursor: pointer; /*vira “mãozinha”*/
+            margin: 20px; /*espaço entre os ícones*/
+            padding: 5px; /*espaço interno*/
+        }
+        </style>
+
+</head>
+<body>
+
+    <div class="cabe">
+        <div class="logo">
+            <img src="Imagem/logo_natu (1).png">
+        </div>
+        <div>
+            <ul>
+                <li>HOME</li>
+                <li>SERVIÇOS</li>
+                <li>PRODUTOS</li>
+                <li>SOBRE</li>
+            </ul>
+        </div>
+        <input class="pesq" type="text" name="pesq" placeholder="Pesquisar">
+    </div>
+
+    <div class="box1">
+        <div class="cont-img">
+            <span class="titulo">NATUREZA É REAL</span>
+        </div>
+    </div>
+    <div class="conteudo">
+        <h2>Lorem Ipsum</h2>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vero esse necessitatibus quam quis ut, fugit soluta mollitia totam dicta exercitationem nobis maiores odio aliquam autem eius aliquid! Corrupti, dolore eaque?
+        </p>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Velit, deserunt sequi, temporibus maiores pariatur quisquam porro eligendi eius error adipisci qui corrupti iusto quod iure mollitia praesentium voluptates quia! Voluptates.</p>
+    </div>
+    <div class="box2">
+            <div class="cont-img">
+                <span class="titulo">NATUREZA É VIVA</span>
+            </div>
+    </div>
+    <div class="conteudo">
+        <h2>Lorem Ipsum</h2>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vero esse necessitatibus quam quis ut, fugit soluta mollitia totam dicta exercitationem nobis maiores odio aliquam autem eius aliquid! Corrupti, dolore eaque?
+        </p>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Velit, deserunt sequi, temporibus maiores pariatur quisquam porro eligendi eius error adipisci qui corrupti iusto quod iure mollitia praesentium voluptates quia! Voluptates.</p>
+    </div>
+    <div class="box3">
+        <div class="cont-img">
+            <span class="titulo">NATUREZA É NOSSA</span>
+        </div>
+    </div>
+    <div class="conteudo">
+        <h2>Lorem Ipsum</h2>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vero esse necessitatibus quam quis ut, fugit soluta mollitia totam dicta exercitationem nobis maiores odio aliquam autem eius aliquid! Corrupti, dolore eaque?
+        </p>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Velit, deserunt sequi, temporibus maiores pariatur quisquam porro eligendi eius error adipisci qui corrupti iusto quod iure mollitia praesentium voluptates quia! Voluptates.</p>
+    </div>
+    <div class="box4">
+        <div class="cont-img">
+            <span class="titulo">NATUREZA É VIDA</span>
+        </div>
+    </div>
+
+    <div class="roda">
+        <br><br><br>
+        <div class="down_up">NATUREZA</div>
+        <div class="down_meio">Lorem ipsum dolor sit amet consectetur adipisicing elit
+            <br>#NATUREZA</div>
+        <div class="down_down">
+            <a href="https://pt-br.facebook.com/" target="_blank"><img src="Imagem/face_logo_01.png"></a>
+            <a href="https://web.whatsapp.com/" target="_blank"><img src="Imagem/whats_logo_01.png"></a>
+            <a href="https://www.instagram.com/" target="_blank"><img src="Imagem/inst_logo_01.png"></a>
+        </div>
+    </div>
+
+</body>
+</html>
